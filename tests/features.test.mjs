@@ -112,7 +112,7 @@ test('three series of twelve cards, each with a story and vector art', async () 
   const { draw, parseProgress } = await import('../src/engine.js');
   assert.deepEqual(
     POOLS.map(p => p.subtitle),
-    ['篮球系列', '足球系列', '小狗系列'],
+    ['篮球球星', '足球球星', '小狗系列'],
   );
   assert.deepEqual(
     POOLS.map(p => p.cost),
