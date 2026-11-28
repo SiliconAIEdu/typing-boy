@@ -111,7 +111,7 @@ test('three series of twelve cards, each with a story and vector art', async () 
   );
   assert.deepEqual(
     POOLS.map(p => p.cost),
-    [30, 90, 180],
+    [90, 90, 130],
   );
   for (const c of CARDS) {
     assert.match(c.id, /^max-[123]-\d+$/);

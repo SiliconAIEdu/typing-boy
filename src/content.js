@@ -117,9 +117,9 @@ export const TEST_LESSONS = [
 export const LESSONS = [...KEY_LESSONS, ...ENGLISH_LESSONS, ...CHINESE_LESSONS, ...TEST_LESSONS];
 // Three card series, twelve cards each.
 export const POOLS = [
-  { tier: 1, title: 'Hoops', subtitle: '篮球系列', cost: 30, color: 'hoops' },
+  { tier: 1, title: 'Hoops', subtitle: '篮球系列', cost: 90, color: 'hoops' },
   { tier: 2, title: 'Goal', subtitle: '足球系列', cost: 90, color: 'goal' },
-  { tier: 3, title: 'Pups', subtitle: '小狗系列', cost: 180, color: 'pups' },
+  { tier: 3, title: 'Pups', subtitle: '小狗系列', cost: 130, color: 'pups' },
 ];
 // [English name, Chinese name, one-line story], twelve per series.
 const CARD_DATA = [

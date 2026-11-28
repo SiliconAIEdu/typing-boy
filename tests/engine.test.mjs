@@ -116,7 +116,7 @@ test('each pool yields exactly 12 different cards, charges once, never crosses t
     for (let i = 0; i < 12; i++) {
       const a = draw(p, tier, 0.41);
       assert.equal(a.card.tier, tier);
-      assert.equal(a.progress.diamonds, p.diamonds - [30, 90, 180][tier - 1]);
+      assert.equal(a.progress.diamonds, p.diamonds - [90, 90, 130][tier - 1]);
       p = a.progress;
     }
     assert.equal(Object.keys(p.cards).length, 12);
@@ -131,6 +131,7 @@ test('insufficient balance does not mutate progress', () => {
 });
 test('backup roundtrip includes ledger, skills, cards, daily claims; rejects malformed data', () => {
   let p = complete(fresh(), rec({ correct: 150, hintedKeys: 30 })).progress;
+  p.diamonds += 100; // one lesson no longer covers the cheapest pack (90)
   p = draw(p, 1, 0.2).progress;
   assert.deepEqual(parseProgress(JSON.stringify(p)), p);
   assert.throws(() => parseProgress({ ...p, diamonds: -1 }));
