@@ -948,3 +948,11 @@ button.avatar {
     --practice-hand-height: 136px;
   }
 }
+
+/* Painted cards (atlas cells): full-bleed picture inside the sticker frame. */
+.theme-max .card-art.atlas-art {
+  border: 2px solid var(--k);
+  border-radius: 10px;
+  background-size: 300% 400%;
+  background-repeat: no-repeat;
+}

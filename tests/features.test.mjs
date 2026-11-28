@@ -87,8 +87,13 @@ test('finger badges remember their home-row letter so they can show the target k
   assert.equal(labels.length, 10);
 });
 
-test('artwork is vector only: no image files are shipped', () => {
-  assert.equal(fs.existsSync(new URL('../public/art/', import.meta.url)), false);
+test('painted card atlases exist, are compressed, and no source PNGs are published', async () => {
+  const { THEME } = await import('../src/themes.js');
+  for (const file of Object.values(THEME.atlases)) {
+    const url = new URL('../' + file.replace('./', ''), import.meta.url);
+    assert.ok(fs.statSync(url).size > 20_000 && fs.statSync(url).size < 300_000, file);
+  }
+  assert.ok(!fs.readdirSync(new URL('../public/art/', import.meta.url)).some(f => f.endsWith('.png')));
 });
 
 test('every typing key belongs to a finger colour, and the hands use the same colours', async () => {

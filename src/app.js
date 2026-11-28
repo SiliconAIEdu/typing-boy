@@ -387,7 +387,9 @@ function button(label, action, extra = '', cls = 'primary') {
   return `<button class="${cls}" data-action="${action}" ${extra}>${label}</button>`;
 }
 const art = (card, extra = '') =>
-  `<div class="card-art max-art ${extra}" role="img" aria-label="${esc(card.zh)} 插画">${maxCardSvg(card)}</div>`;
+  THEME.atlases[card.tier]
+    ? `<div class="card-art atlas-art ${extra}" role="img" aria-label="${esc(card.zh)} 插画" style="background-image:url('${THEME.atlases[card.tier]}');background-position:${(card.index % 3) * 50}% ${(Math.floor(card.index / 3) * 100) / 3}%"></div>`
+    : `<div class="card-art max-art ${extra}" role="img" aria-label="${esc(card.zh)} 插画">${maxCardSvg(card)}</div>`;
 const mascotFigure = (id, cls) =>
   `<div ${id ? `id="${id}"` : ''} class="${cls} pup-figure">${mascotSvg()}</div>`;
 function shell(body) {
