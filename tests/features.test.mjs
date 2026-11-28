@@ -134,3 +134,12 @@ test('saves are kept apart from the sister game on the same site', async () => {
   const { STORAGE } = await import('../src/engine.js');
   assert.equal(STORAGE, 'max-and-keys:v1');
 });
+
+test('every icon renders and no decorative glyphs remain in the interface', async () => {
+  const { ic, ICON_NAMES } = await import('../src/icons.js');
+  for (const name of ICON_NAMES)
+    assert.ok(ic(name).startsWith('<svg') && !ic(name).includes('undefined'), name);
+  const app = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+  assert.equal(/[✧❀✿☾♫♪♡♥◇▧⌂]/.test(app), false);
+  for (const used of app.matchAll(/ic\('([a-z-]+)'/g)) assert.ok(ICON_NAMES.includes(used[1]), used[1]);
+});

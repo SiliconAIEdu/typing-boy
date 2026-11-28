@@ -857,3 +857,75 @@ button.avatar {
   padding: 2px 10px;
   border-radius: 8px;
 }
+
+/* ---- Icons and sportier accents ---- */
+.ic {
+  display: inline-block;
+  vertical-align: -0.22em;
+  flex: none;
+}
+.theme-max .nav-icon,
+.theme-max .modal-symbol,
+.theme-max .result-paw,
+.theme-max .tiny-spark,
+.theme-max .sidebar-note > span,
+.theme-max .sound-button,
+.theme-max .summary-icon,
+.theme-max .wallet > span,
+.theme-max .diamond-pill > span {
+  line-height: 0;
+  font-size: 0;
+}
+.theme-max .nav-icon {
+  width: 28px;
+}
+.theme-max .modal-symbol,
+.theme-max .result-paw {
+  display: block;
+}
+.theme-max .summary-icon {
+  display: grid;
+  place-items: center;
+}
+.theme-max .summary-icon.rose {
+  background: #ffe2c7;
+}
+.theme-max .summary-icon.lilac {
+  background: #d8e8ff;
+}
+.theme-max .summary-icon.sage {
+  background: #fff1b8;
+}
+.theme-max .book-illustration {
+  font: 800 46px var(--num);
+  font-style: normal;
+}
+.theme-max .book-illustration > span {
+  font: 700 12px var(--num);
+}
+/* Dog pads are dark; the lit pad takes its finger colour. */
+.theme-max .paw-pad,
+.theme-max .bean {
+  fill: #6b4a35;
+}
+.theme-max .bean-shine {
+  opacity: 0.22;
+}
+.theme-max .finger-letter {
+  fill: #ffffff;
+}
+.theme-max .finger.active .finger-letter {
+  fill: var(--ink);
+}
+.theme-max .hands-pair:has(.finger.active) .finger:not(.active) {
+  opacity: 0.55;
+}
+.theme-max .target-text .current {
+  background: var(--yellow);
+}
+.theme-max .result-independent {
+  background: #bfe3ff;
+}
+.theme-max .empty-state {
+  background: #ffffff;
+}

@@ -13,6 +13,7 @@ import {
   LESSONS,
 } from './content.js';
 import { THEME } from './themes.js';
+import { ic } from './icons.js';
 import { maxCardSvg, packIconSvg, mascotSvg } from './max-art.js';
 import {
   STORAGE,
@@ -41,13 +42,13 @@ const $ = s => document.querySelector(s),
       c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
     );
 const icons = {
-  home: '⌂',
-  keys: '⌨',
-  english: '❀',
-  chinese: '文',
-  packs: '◇',
-  collection: '▧',
-  journey: '↗',
+  home: ic('court', 26),
+  keys: ic('keyboard', 26),
+  english: ic('book', 26),
+  chinese: ic('zh', 26),
+  packs: ic('pack', 26),
+  collection: ic('trophy', 26),
+  journey: ic('chart', 26),
 };
 const nav = [
   ['home', '我的球场', 'My Court'],
@@ -390,7 +391,7 @@ const art = (card, extra = '') =>
 const mascotFigure = (id, cls) =>
   `<div ${id ? `id="${id}"` : ''} class="${cls} pup-figure">${mascotSvg()}</div>`;
 function shell(body) {
-  return `<aside class="sidebar"><a class="brand" href="#home" data-action="nav" data-view="home"><img src="./public/favicon.svg" alt=""><span>${M()} <i>&</i> Keys<small>${T().tagline}</small></span></a><div class="nav-caption">YOUR HOME COURT</div><nav>${nav.map(([id, title, sub]) => `<button data-action="nav" data-view="${id}" class="nav-item ${view === id || (view === 'session' && ((lesson()?.kind === 'english' && id === 'english') || (lesson()?.kind === 'chinese' && id === 'chinese') || (!['english', 'chinese'].includes(lesson()?.kind) && id === 'keys'))) ? 'active' : ''}"><span class="nav-icon">${icons[id]}</span><span>${title}<small>${sub}</small></span></button>`).join('')}</nav><div class="sidebar-note"><span>✧</span><h3>Little steps count.</h3><p>今天的一点点，<br>也值得好好收藏。</p></div><div class="sidebar-bottom">MADE FOR YOUR OWN PACE</div></aside><div class="main"><header class="topbar"><button class="mobile-menu" data-action="menu" aria-label="打开导航">☰</button><span class="breadcrumb">${view === 'session' ? '练习中' : nav.find(n => n[0] === view)?.[1] || '我的球场'} <span> / ${view === 'session' ? `和 ${M()} 一起练习` : '每一小步，都算数'}</span></span><div class="top-actions"><button class="diamond-pill" data-action="nav" data-view="packs" aria-label="${p.diamonds} 钻石，查看卡包"><span>◇</span> ${p.diamonds}</button><button class="sound-button" data-action="sound" aria-label="${p.settings.sound ? '关闭' : '开启'}朗读">${p.settings.sound ? '♫' : '♪'}</button><button class="avatar" data-action="settings" aria-label="练习设置">${M()[0]}</button></div></header>${saveWarning ? `<div class="save-warning" role="alert">${esc(saveWarning)}</div>` : ''}<main>${body}</main><footer>Play hard, type smart. <span>${M()} & Keys</span></footer></div>`;
+  return `<aside class="sidebar"><a class="brand" href="#home" data-action="nav" data-view="home"><img src="./public/favicon.svg" alt=""><span>${M()} <i>&</i> Keys<small>${T().tagline}</small></span></a><div class="nav-caption">YOUR HOME COURT</div><nav>${nav.map(([id, title, sub]) => `<button data-action="nav" data-view="${id}" class="nav-item ${view === id || (view === 'session' && ((lesson()?.kind === 'english' && id === 'english') || (lesson()?.kind === 'chinese' && id === 'chinese') || (!['english', 'chinese'].includes(lesson()?.kind) && id === 'keys'))) ? 'active' : ''}"><span class="nav-icon">${icons[id]}</span><span>${title}<small>${sub}</small></span></button>`).join('')}</nav><div class="sidebar-note"><span>${ic('bolt', 32)}</span><h3>One more rep.</h3><p>每一次训练，<br>都算数。</p></div><div class="sidebar-bottom">MADE FOR YOUR OWN PACE</div></aside><div class="main"><header class="topbar"><button class="mobile-menu" data-action="menu" aria-label="打开导航">☰</button><span class="breadcrumb">${view === 'session' ? '练习中' : nav.find(n => n[0] === view)?.[1] || '我的球场'} <span> / ${view === 'session' ? `和 ${M()} 一起练习` : '每一小步，都算数'}</span></span><div class="top-actions"><button class="diamond-pill" data-action="nav" data-view="packs" aria-label="${p.diamonds} 钻石，查看卡包"><span>${ic('gem', 18)}</span> ${p.diamonds}</button><button class="sound-button" data-action="sound" aria-label="${p.settings.sound ? '关闭' : '开启'}朗读">${ic(p.settings.sound ? 'speaker' : 'mute', 24)}</button><button class="avatar" data-action="settings" aria-label="练习设置">${M()[0]}</button></div></header>${saveWarning ? `<div class="save-warning" role="alert">${esc(saveWarning)}</div>` : ''}<main>${body}</main><footer>Play hard, type smart. <span>${M()} & Keys</span></footer></div>`;
 }
 function home() {
   const rec = recommendation(p),
@@ -403,7 +404,7 @@ function home() {
       `一点点练习，一点点发现。${M()} 在这里陪着你。`,
       `<span class="date-chip">${new Date().toLocaleDateString('zh-CN', { month: 'long', day: 'numeric' })} · 按自己的节奏</span>`,
     ) +
-    `<section class="hero"><div class="hero-copy"><div class="soft-tag">MEET YOUR TEAMMATE</div><h2>${T().heroTitle}</h2><p>${T().heroText}</p>${button(s && !s.finished && lesson() ? `继续：${esc(lessonLabel(lesson()))} <span>↗</span>` : `和 ${M()} 开始今天 <span>↗</span>`, s && !s.finished ? 'resume' : 'start', s && !s.finished ? '' : `data-id="${rec.id}"`)}<div class="hero-note">不用着急，准确比速度更重要。</div></div>${mascotFigure('', 'hero-cat')}<div class="hero-label"><span>✧</span> ${T().heroLabel}</div></section><div class="notice device-note">打字练习需要电脑和实体键盘。用手机或平板时，可以先浏览课程、看看收藏。</div><div class="home-summary"><div><span class="summary-icon rose">⌨</span><span><strong>${Math.min(today, 3)} <small>/ 3</small></strong><small>今天的小脚印</small></span><div class="dots">${[0, 1, 2].map(i => `<i class="${i < today ? 'filled' : ''}"></i>`).join('')}</div></div><div><span class="summary-icon lilac">◇</span><span><strong>${p.diamonds}</strong><small>攒下的小惊喜</small></span></div><div><span class="summary-icon sage">▧</span><span><strong>${count} <small>/ 36</small></strong><small>收藏的小伙伴</small></span></div></div><div class="section-title"><div><span class="eyebrow">A PATH FOR EVERY MOOD</span><h2>今天，想去哪里？</h2></div><span class="muted">跟着自己的节奏就好</span></div><div class="entry-grid"><button data-action="nav" data-view="keys" class="entry-card rose"><span class="entry-number">01 / FIND YOUR RHYTHM</span><div class="key-illustration"><kbd>F</kbd><span>✧</span><kbd>J</kbd></div><h3>键盘训练</h3><p>从两个键开始，让双手慢慢熟悉键盘。</p><span class="entry-bottom">Key Drills <b>↗</b></span></button><button data-action="nav" data-view="english" class="entry-card lilac"><span class="entry-number">02 / A WORLD OF STORIES</span><div class="book-illustration">Aa<span>hello, little world.</span></div><h3>英语故事</h3><p>认识几个词，读一句话，发现一个小故事。</p><span class="entry-bottom">Story Time <b>↗</b></span></button><button data-action="nav" data-view="chinese" class="entry-card sage"><span class="entry-number">03 / 中文输入</span><div class="book-illustration zh-illustration">文<span>你好，小世界。</span></div><h3>中文输入</h3><p>用拼音输入法，打出词语、句子和小故事。</p><span class="entry-bottom">Chinese Typing <b>↗</b></span></button><button data-action="nav" data-view="packs" class="entry-card cream"><span class="entry-number">04 / SOMETHING TO KEEP</span><div class="mini-pack">◇<small>${T().packBrand}</small></div><h3>拆卡包</h3><p>用练习攒下的钻石，拆开一位新朋友。</p><span class="entry-bottom">Card Packs <b>↗</b></span></button></div><section class="next-step"><span class="tiny-spark">✧</span><div><small>下一小步</small><h3>${esc(lessonLabel(rec))}</h3><p>${esc(rec.goal)}</p></div>${button('去练一小段 ↗', 'start', `data-id="${rec.id}"`, 'secondary')}</section>`
+    `<section class="hero"><div class="hero-copy"><div class="soft-tag">MEET YOUR TEAMMATE</div><h2>${T().heroTitle}</h2><p>${T().heroText}</p>${button(s && !s.finished && lesson() ? `继续：${esc(lessonLabel(lesson()))} <span>↗</span>` : `和 ${M()} 开始今天 <span>↗</span>`, s && !s.finished ? 'resume' : 'start', s && !s.finished ? '' : `data-id="${rec.id}"`)}<div class="hero-note">不用着急，准确比速度更重要。</div></div>${mascotFigure('', 'hero-cat')}<div class="hero-label"><span>${ic('bolt', 18)}</span> ${T().heroLabel}</div></section><div class="notice device-note">打字练习需要电脑和实体键盘。用手机或平板时，可以先浏览课程、看看收藏。</div><div class="home-summary"><div><span class="summary-icon rose">${ic('keyboard', 22)}</span><span><strong>${Math.min(today, 3)} <small>/ 3</small></strong><small>今天的训练</small></span><div class="dots">${[0, 1, 2].map(i => `<i class="${i < today ? 'filled' : ''}"></i>`).join('')}</div></div><div><span class="summary-icon lilac">${ic('gem', 22)}</span><span><strong>${p.diamonds}</strong><small>攒下的钻石</small></span></div><div><span class="summary-icon sage">${ic('trophy', 22)}</span><span><strong>${count} <small>/ 36</small></strong><small>收集的贴纸</small></span></div></div><div class="section-title"><div><span class="eyebrow">A PATH FOR EVERY MOOD</span><h2>今天，想去哪里？</h2></div><span class="muted">跟着自己的节奏就好</span></div><div class="entry-grid"><button data-action="nav" data-view="keys" class="entry-card rose"><span class="entry-number">01 / FIND YOUR RHYTHM</span><div class="key-illustration"><kbd>F</kbd><span>${ic('bolt', 22)}</span><kbd>J</kbd></div><h3>键盘训练</h3><p>从两个键开始，让双手慢慢熟悉键盘。</p><span class="entry-bottom">Key Drills <b>↗</b></span></button><button data-action="nav" data-view="english" class="entry-card lilac"><span class="entry-number">02 / A WORLD OF STORIES</span><div class="book-illustration">Aa<span>hello, little world.</span></div><h3>英语故事</h3><p>认识几个词，读一句话，发现一个小故事。</p><span class="entry-bottom">Story Time <b>↗</b></span></button><button data-action="nav" data-view="chinese" class="entry-card sage"><span class="entry-number">03 / 中文输入</span><div class="book-illustration zh-illustration">文<span>你好，小世界。</span></div><h3>中文输入</h3><p>用拼音输入法，打出词语、句子和小故事。</p><span class="entry-bottom">Chinese Typing <b>↗</b></span></button><button data-action="nav" data-view="packs" class="entry-card cream"><span class="entry-number">04 / SOMETHING TO KEEP</span><div class="mini-pack">${ic('bolt', 28)}<small>${T().packBrand}</small></div><h3>拆卡包</h3><p>用练习攒下的钻石，拆一张新贴纸。</p><span class="entry-bottom">Card Packs <b>↗</b></span></button></div><section class="next-step"><span class="tiny-spark">${ic('bolt', 32)}</span><div><small>下一小步</small><h3>${esc(lessonLabel(rec))}</h3><p>${esc(rec.goal)}</p></div>${button('去练一小段 ↗', 'start', `data-id="${rec.id}"`, 'secondary')}</section>`
   );
 }
 function lessonTile(l) {
@@ -414,7 +415,7 @@ function lessonTile(l) {
 function keysPage() {
   return (
     header('KEY DRILLS', '键盘训练', '从手指找到自己的位置开始。每次学一点，也复习一点。') +
-    `<div class="notice">✧ 可以看键盘。先把左右食指放到 F 和 J 的凸点上，双手轻轻放松。</div>${[
+    `<div class="notice">可以看键盘。先把左右食指放到 F 和 J 的凸点上，双手轻轻放松。</div>${[
       '起步',
       '向上探索',
       '向下探索',
@@ -466,7 +467,7 @@ function languagePage(english) {
       english ? '英语故事' : '中文输入',
       english ? '积累词汇，练习句子，再走进一篇完整的文章。' : '认识词语，写好句子，再读懂一个完整的故事。',
     ) +
-    `${list.some(l => !gateOpen(p, l)) ? `<div class="notice">✧ 这里的词和句子会用到整个键盘。还在学键位的话，建议先走完键盘训练；已经会打字，点开任意一关就能直接开始。</div>` : ''}<div class="course-overview"><span>${units.length} 个主题关卡</span><span>${units.reduce((n, u) => n + u.stories.length, 0)} 篇${english ? '英语' : '中文'}文章</span><span>可以暂停，下次接着练</span></div><div class="learning-path">${[
+    `${list.some(l => !gateOpen(p, l)) ? `<div class="notice">这里的词和句子会用到整个键盘。还在学键位的话，建议先走完键盘训练；已经会打字，点开任意一关就能直接开始。</div>` : ''}<div class="course-overview"><span>${units.length} 个主题关卡</span><span>${units.reduce((n, u) => n + u.stories.length, 0)} 篇${english ? '英语' : '中文'}文章</span><span>可以暂停，下次接着练</span></div><div class="learning-path">${[
       ['words', '词汇积累', '先认识，再记住'],
       ['sentences', '短语与句子', '把词语连成意思'],
       ['story', '文章阅读', '读完整的故事与发现'],
@@ -513,7 +514,7 @@ function practiceMeta(l, t) {
 }
 function typingArea(l, t) {
   const pinyin = l.ime && PINYIN[t.text];
-  return `<div class="typing-area">${t.translation ? `<p class="translation ${s.showTranslation ? 'shown' : ''}">${esc(t.translation)}</p>` : ''}<div id="target-text" class="target-text ${t.text.length > 12 ? 'sentence' : ''} ${pinyin && s.showPinyin ? 'with-pinyin' : ''}" aria-label="请按顺序输入：${esc(t.text)}"></div><div class="typing-help"><div id="instruction" class="instruction" aria-live="polite"></div><div class="task-tools">${l.kind !== 'test' ? button('♫ 听一听', 'speak', '', 'text-button') : ''}${t.translation ? `<button class="text-button" data-action="translation">${s.showTranslation ? '收起意思' : '看看意思'}</button>` : ''}${pinyin ? `<button class="text-button" data-action="pinyin">${s.showPinyin ? '收起拼音' : '显示拼音'}</button>` : ''}</div></div>${l.ime ? '<input id="ime-input" class="typing-input" placeholder="在这里用拼音输入法选字" aria-label="中文输入" autocomplete="off" autocapitalize="off">' : ''}${l.kind === 'edit' ? `<input id="edit-input" class="typing-input" value="${esc(s.editText || '')}" placeholder="在这里输入，检查后按 Enter" aria-label="输入并修改句子" autocomplete="off" spellcheck="false" autocapitalize="off">` : ''}</div>`;
+  return `<div class="typing-area">${t.translation ? `<p class="translation ${s.showTranslation ? 'shown' : ''}">${esc(t.translation)}</p>` : ''}<div id="target-text" class="target-text ${t.text.length > 12 ? 'sentence' : ''} ${pinyin && s.showPinyin ? 'with-pinyin' : ''}" aria-label="请按顺序输入：${esc(t.text)}"></div><div class="typing-help"><div id="instruction" class="instruction" aria-live="polite"></div><div class="task-tools">${l.kind !== 'test' ? button(`${ic('speaker', 15)} 听一听`, 'speak', '', 'text-button') : ''}${t.translation ? `<button class="text-button" data-action="translation">${s.showTranslation ? '收起意思' : '看看意思'}</button>` : ''}${pinyin ? `<button class="text-button" data-action="pinyin">${s.showPinyin ? '收起拼音' : '显示拼音'}</button>` : ''}</div></div>${l.ime ? '<input id="ime-input" class="typing-input" placeholder="在这里用拼音输入法选字" aria-label="中文输入" autocomplete="off" autocapitalize="off">' : ''}${l.kind === 'edit' ? `<input id="edit-input" class="typing-input" value="${esc(s.editText || '')}" placeholder="在这里输入，检查后按 Enter" aria-label="输入并修改句子" autocomplete="off" spellcheck="false" autocapitalize="off">` : ''}</div>`;
 }
 function companionCard() {
   const c = CARDS.find(x => x.id === p.settings.companion && p.cards[x.id]);
@@ -525,7 +526,7 @@ function sessionPage() {
   const l = lesson();
   if (!l || !current()) return '';
   const t = current();
-  return `<div class="session-toolbar"><div class="session-title">${button('← 返回', 'exit', '', 'text-button')}<h2>${esc(l.subtitle)}</h2></div><div class="session-metrics"><span>准确率 <strong id="accuracy">100<em>%</em></strong></span><span class="combo-metric">连击 <strong id="combo">0</strong></span><span>${l.seconds ? '剩余' : '用时'} <strong id="timer">00:00</strong></span></div><div class="session-controls">${button('♫ 声音', 'voice-settings', '', 'secondary small')}${button('Ⅱ 暂停', 'pause', '', 'secondary small')}</div></div><div class="practice-layout"><section class="practice-card">${practiceMeta(l, t)}<div class="progress-track"><i id="progress-fill"></i></div>${typingArea(l, t)}${keyboard()}</section><div class="session-footnote"><div class="little-companion">${companionCard()}<p id="cat-bubble">慢慢来，我陪着你。</p></div><span class="voice-status" data-voice-status role="status"></span><button class="help-button" data-action="help">双手怎么放？ ↗</button></div></div>`;
+  return `<div class="session-toolbar"><div class="session-title">${button('← 返回', 'exit', '', 'text-button')}<h2>${esc(l.subtitle)}</h2></div><div class="session-metrics"><span>准确率 <strong id="accuracy">100<em>%</em></strong></span><span class="combo-metric">连击 <strong id="combo">0</strong></span><span>${l.seconds ? '剩余' : '用时'} <strong id="timer">00:00</strong></span></div><div class="session-controls">${button(`${ic('speaker', 16)} 声音`, 'voice-settings', '', 'secondary small')}${button('Ⅱ 暂停', 'pause', '', 'secondary small')}</div></div><div class="practice-layout"><section class="practice-card">${practiceMeta(l, t)}<div class="progress-track"><i id="progress-fill"></i></div>${typingArea(l, t)}${keyboard()}</section><div class="session-footnote"><div class="little-companion">${companionCard()}<p id="cat-bubble">慢慢来，我陪着你。</p></div><span class="voice-status" data-voice-status role="status"></span><button class="help-button" data-action="help">双手怎么放？ ↗</button></div></div>`;
 }
 /** Swap only the text area when moving to the next item, so the keyboard and hands never flicker. */
 function refreshTask() {
@@ -701,22 +702,22 @@ function resultPage() {
     '',
     retry || !nextButton ? 'primary' : 'secondary',
   );
-  return `<section class="result-page"><div class="result-paw">✧</div><span class="eyebrow">练习完成</span><h1>${retry ? '再练一次，会更稳。' : '这一次，又向前了一点。'}</h1><p>${esc(l.title)} · ${esc(l.subtitle)}</p><div class="result-numbers"><div><b>${result.accuracy}%</b><span>准确率</span></div><div><b>${result.cpm}</b><span>${unit} / 分钟</span></div><div><b>${result.seconds}s</b><span>练习时长 · ${result.correct} ${l.ime ? '个字与标点' : '个正确字符'}</span></div><div><b>+${result.reward}</b><span>获得钻石</span></div></div>${compare ? `<p class="result-compare">${compare} ↗</p>` : ''}<div class="result-message">${message}${independent !== null ? ` <span class="result-independent">独立按键 ${independent}%</span>` : ''}</div>${weak.length ? `<div class="weak-keys"><span>这次容易按错</span>${weak.map(([k, n]) => `<kbd>${esc(keyName(k))}</kbd><small>×${n}</small>`).join('')}<span class="muted">${l.kind === 'keys' ? '下一组练习会多安排这些键' : '下次留意这些地方'}</span></div>` : ''}${result.breakdown.length ? `<div class="reward-breakdown">${result.breakdown.map(([name, n]) => `<span>${name} <b>+${n} ◇</b></span>`).join('')}</div>` : '<p class="muted">今天这课的奖励已经领取，复习的进步同样值得收藏。</p>'}${!result.saved ? `<div class="save-warning">成绩还没有保存成功。${button('再试一次', 'retry-save', '', 'secondary')}</div>` : ''}${result.quiz ? `<section class="quiz"><span class="eyebrow">ONE LITTLE THOUGHT</span><h3>${esc(result.quiz.question)}</h3><div>${result.quiz.options.map((o, i) => `<button data-action="quiz" data-index="${i}" ${result.quizDone ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div><p id="quiz-feedback" role="status">${result.quizDone ? '你找到了文章里的线索。' : ''}</p></section>` : ''}<div class="result-actions">${retry ? again + nextButton : nextButton + again}</div><div class="result-links">${result.progress.diamonds >= POOLS[0].cost ? button(`拆卡包 · ◇ ${result.progress.diamonds}`, 'nav', 'data-view="packs"', 'text-button') : ''}${button('回到我的球场', 'nav', 'data-view="home"', 'text-button')}</div></section>`;
+  return `<section class="result-page"><div class="result-paw">${ic('trophy', 60)}</div><span class="eyebrow">练习完成</span><h1>${retry ? '再练一次，会更稳。' : '这一次，又向前了一点。'}</h1><p>${esc(l.title)} · ${esc(l.subtitle)}</p><div class="result-numbers"><div><b>${result.accuracy}%</b><span>准确率</span></div><div><b>${result.cpm}</b><span>${unit} / 分钟</span></div><div><b>${result.seconds}s</b><span>练习时长 · ${result.correct} ${l.ime ? '个字与标点' : '个正确字符'}</span></div><div><b>+${result.reward}</b><span>获得钻石</span></div></div>${compare ? `<p class="result-compare">${compare} ↗</p>` : ''}<div class="result-message">${message}${independent !== null ? ` <span class="result-independent">独立按键 ${independent}%</span>` : ''}</div>${weak.length ? `<div class="weak-keys"><span>这次容易按错</span>${weak.map(([k, n]) => `<kbd>${esc(keyName(k))}</kbd><small>×${n}</small>`).join('')}<span class="muted">${l.kind === 'keys' ? '下一组练习会多安排这些键' : '下次留意这些地方'}</span></div>` : ''}${result.breakdown.length ? `<div class="reward-breakdown">${result.breakdown.map(([name, n]) => `<span>${name} <b>+${n} ${ic('gem', 13)}</b></span>`).join('')}</div>` : '<p class="muted">今天这课的奖励已经领取，复习的进步同样值得收藏。</p>'}${!result.saved ? `<div class="save-warning">成绩还没有保存成功。${button('再试一次', 'retry-save', '', 'secondary')}</div>` : ''}${result.quiz ? `<section class="quiz"><span class="eyebrow">ONE LITTLE THOUGHT</span><h3>${esc(result.quiz.question)}</h3><div>${result.quiz.options.map((o, i) => `<button data-action="quiz" data-index="${i}" ${result.quizDone ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div><p id="quiz-feedback" role="status">${result.quizDone ? '你找到了文章里的线索。' : ''}</p></section>` : ''}<div class="result-actions">${retry ? again + nextButton : nextButton + again}</div><div class="result-links">${result.progress.diamonds >= POOLS[0].cost ? button(`拆卡包 · ${ic('gem', 14)} ${result.progress.diamonds}`, 'nav', 'data-view="packs"', 'text-button') : ''}${button('回到我的球场', 'nav', 'data-view="home"', 'text-button')}</div></section>`;
 }
 function packsPage() {
   return (
     header(
       'CARD PACKS',
       '拆卡包',
-      '用练习攒下的钻石，拆出新的球场贴纸。',
-      `<div class="wallet"><span>◇</span><b>${p.diamonds}</b><small>你的钻石</small></div>`,
+      '用练习攒下的钻石，拆出新的贴纸。',
+      `<div class="wallet"><span>${ic('gem', 30)}</span><b>${p.diamonds}</b><small>你的钻石</small></div>`,
     ) +
     `<div class="pack-grid">${POOLS.map(pool => {
       const owned = CARDS.filter(c => c.tier === pool.tier && p.cards[c.id]).length;
-      return `<article class="pool-card ${pool.color}"><div class="pool-top"><span>SERIES 0${pool.tier}</span><span>${owned} / 12</span></div><div class="foil-pack tier-${pool.tier}"><div class="pack-seal"></div><small>${T().packBrand}</small><span class="pack-symbol">${packIconSvg(pool.tier)}</span><b>${pool.title}</b><span class="pack-caption">${T().packCaption}</span><div class="pack-seal bottom"></div></div><h2>${pool.subtitle}</h2><p>${pool.title} · ${T().finishes[pool.tier - 1]}</p><div class="pool-price">◇ <b>${pool.cost}</b><small>钻石 / 包</small></div>${button(owned === 12 ? '这个系列已集齐 ✓' : p.diamonds < pool.cost ? `还差 ${pool.cost - p.diamonds} 钻石` : '拆这一包 ↗', 'draw', `data-tier="${pool.tier}" ${owned === 12 || p.diamonds < pool.cost ? 'disabled' : ''}`)}<button class="text-button" data-action="pool-preview" data-tier="${pool.tier}">看看这个系列</button></article>`;
+      return `<article class="pool-card ${pool.color}"><div class="pool-top"><span>SERIES 0${pool.tier}</span><span>${owned} / 12</span></div><div class="foil-pack tier-${pool.tier}"><div class="pack-seal"></div><small>${T().packBrand}</small><span class="pack-symbol">${packIconSvg(pool.tier)}</span><b>${pool.title}</b><span class="pack-caption">${T().packCaption}</span><div class="pack-seal bottom"></div></div><h2>${pool.subtitle}</h2><p>${pool.title} · ${T().finishes[pool.tier - 1]}</p><div class="pool-price">${ic('gem', 20)} <b>${pool.cost}</b><small>钻石 / 包</small></div>${button(owned === 12 ? '这个系列已集齐 ✓' : p.diamonds < pool.cost ? `还差 ${pool.cost - p.diamonds} 钻石` : '拆这一包 ↗', 'draw', `data-tier="${pool.tier}" ${owned === 12 || p.diamonds < pool.cost ? 'disabled' : ''}`)}<button class="text-button" data-action="pool-preview" data-tier="${pool.tier}">看看这个系列</button></article>`;
     }).join(
       '',
-    )}</div><div class="pack-rules"><div><span>01</span><h3>一包，一位新朋友</h3><p>每包得到对应系列的一张卡，集齐前不会重复。收到的伙伴可以陪你一起练习。</p></div><div><span>02</span><h3>慢慢攒，也可以</h3><p>三个系列自由选择。钻石没有期限，不用赶时间。</p></div><div><span>03</span><h3>把努力变成惊喜</h3><p>每 10 次有效按键约得 1 颗钻石，一课 5–30 颗。第一次完成、打得准确，还有额外奖励。</p></div></div>`
+    )}</div><div class="pack-rules"><div><span>01</span><h3>一包，一张新贴纸</h3><p>每包得到对应系列的一张卡，集齐前不会重复。拆到的贴纸可以陪你练习。</p></div><div><span>02</span><h3>慢慢攒，也可以</h3><p>三个系列自由选择。钻石没有期限，不用赶时间。</p></div><div><span>03</span><h3>把努力变成惊喜</h3><p>每 10 次有效按键约得 1 颗钻石，一课 5–30 颗。第一次完成、打得准确，还有额外奖励。</p></div></div>`
   );
 }
 function collectionPage() {
@@ -727,17 +728,17 @@ function collectionPage() {
     header(
       'MY COLLECTION',
       '我的收藏',
-      '把遇见的小伙伴，一张一张好好收藏。',
-      `<span class="collection-count">${owned()}<small> / 36 位伙伴</small></span>`,
+      '拆到的贴纸都在这里，看看还差哪几张。',
+      `<span class="collection-count">${owned()}<small> / 36 张贴纸</small></span>`,
     ) +
-    `<div class="collection-filters"><div class="mode-tabs">${[[0, '全部伙伴'], ...POOLS.map(x => [x.tier, x.subtitle])].map(([i, t]) => `<button data-action="collection-tier" data-tier="${i}" class="${collectionTier === i ? 'active' : ''}">${t}</button>`).join('')}</div><button class="secondary small ${favorites ? 'selected' : ''}" data-action="favorites">${favorites ? '♥' : '♡'} 我的心选</button></div><div class="collection-grid">${list
+    `<div class="collection-filters"><div class="mode-tabs">${[[0, '全部贴纸'], ...POOLS.map(x => [x.tier, x.subtitle])].map(([i, t]) => `<button data-action="collection-tier" data-tier="${i}" class="${collectionTier === i ? 'active' : ''}">${t}</button>`).join('')}</div><button class="secondary small ${favorites ? 'selected' : ''}" data-action="favorites">${ic(favorites ? 'star-on' : 'star', 16)} 首发阵容</button></div><div class="collection-grid">${list
       .map(c => {
         const own = p.cards[c.id];
-        return `<button class="collectible tier-${c.tier} ${own ? 'owned' : 'unowned'}" data-action="card" data-id="${c.id}"><div class="collection-art-wrap">${art(c)}${own ? '' : `<span class="card-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>尚未解锁</span>`}</div><div class="card-label"><small>No. ${c.number} <span>${own?.favorite ? '♥' : T().rarities[c.tier - 1]}</span></small><h3>${esc(c.zh)}</h3><p>${own ? (p.settings.companion === c.id ? '正在陪你练习' : esc(c.name)) : '在「' + POOLS[c.tier - 1].subtitle + '」中遇见'}</p></div></button>`;
+        return `<button class="collectible tier-${c.tier} ${own ? 'owned' : 'unowned'}" data-action="card" data-id="${c.id}"><div class="collection-art-wrap">${art(c)}${own ? '' : `<span class="card-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>尚未解锁</span>`}</div><div class="card-label"><small>No. ${c.number} <span>${own?.favorite ? ic('star-on', 14) : T().rarities[c.tier - 1]}</span></small><h3>${esc(c.zh)}</h3><p>${own ? (p.settings.companion === c.id ? '正在陪你练习' : esc(c.name)) : '在「' + POOLS[c.tier - 1].subtitle + '」中遇见'}</p></div></button>`;
       })
       .join(
         '',
-      )}</div>${list.length ? '' : '<div class="empty-state">♡<h3>把喜欢的小伙伴放在这里。</h3><p>打开已收集的卡片，点击爱心就能加入心选。</p></div>'}`
+      )}</div>${list.length ? '' : `<div class="empty-state">${ic('star', 40)}<h3>把最喜欢的贴纸放进首发阵容。</h3><p>打开已经拆到的贴纸，点星星就能加入。</p></div>`}`
   );
 }
 function journeyPage() {
@@ -754,7 +755,7 @@ function journeyPage() {
       [stable, '已熟练课程'],
       [records.length, '练习足迹'],
       [Math.round(records.reduce((n, r) => n + r.seconds, 0) / 60), '练习分钟'],
-      [owned(), '收藏伙伴'],
+      [owned(), '收集贴纸'],
     ]
       .map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`)
       .join(
@@ -807,11 +808,11 @@ function parentReport() {
 }
 function overlays() {
   if (view === 'session' && s?.paused && !result && !modal)
-    return `<div class="overlay"><section role="dialog" aria-modal="true" aria-label="休息一下" class="modal pause-modal"><span class="modal-symbol">☾</span><div class="eyebrow">TAKE YOUR TIME</div><h2>小憩一下，再出发。</h2><p>活动一下手指，准备好了再继续。</p>${button('继续练习 →', 'resume')}${button('先回我的球场', 'nav', 'data-view="home"', 'text-button')}</section></div>`;
+    return `<div class="overlay"><section role="dialog" aria-modal="true" aria-label="休息一下" class="modal pause-modal"><span class="modal-symbol">${ic('stopwatch', 46)}</span><div class="eyebrow">TAKE YOUR TIME</div><h2>小憩一下，再出发。</h2><p>活动一下手指，准备好了再继续。</p>${button('继续练习 →', 'resume')}${button('先回我的球场', 'nav', 'data-view="home"', 'text-button')}</section></div>`;
   if (!modal) return '';
   let content = '';
   if (modal.type === 'onboard' || modal.type === 'settings')
-    content = `<span class="modal-symbol">✧</span><div class="eyebrow">MAKE THIS SPACE YOURS</div><h2>${modal.type === 'onboard' ? `你好，我是 ${M()}。` : '找到舒服的节奏。'}</h2><p>从两个键开始。认识词语，写好句子，慢慢读懂完整的故事。</p><div class="welcome-path"><span>词汇积累</span><b>→</b><span>短语与句子</span><b>→</b><span>文章阅读</span></div><label class="setting-toggle"><input id="default-hints" type="checkbox" ${p.settings.hints ? 'checked' : ''}> 开始练习时显示双手指法提示</label><p class="small-note">先跟着亮起的小肉垫练。打得准了，${M()} 会慢慢收起提示。</p><label class="setting-toggle"><input id="confident" type="checkbox" ${p.settings.confident ? 'checked' : ''}> 我已经会用键盘打字，英语和中文课不用等键位课</label><label class="setting-toggle"><input id="sfx" type="checkbox" ${p.settings.sfx !== false ? 'checked' : ''}> 按键音效（按对、按错、完成时的小声音）</label>${button(modal.type === 'onboard' ? '进入我的球场 →' : '保存设置', 'welcome')}`;
+    content = `<span class="modal-symbol">${ic('bolt', 46)}</span><div class="eyebrow">MAKE THIS SPACE YOURS</div><h2>${modal.type === 'onboard' ? `你好，我是 ${M()}。` : '找到舒服的节奏。'}</h2><p>从两个键开始。认识词语，写好句子，慢慢读懂完整的故事。</p><div class="welcome-path"><span>词汇积累</span><b>→</b><span>短语与句子</span><b>→</b><span>文章阅读</span></div><label class="setting-toggle"><input id="default-hints" type="checkbox" ${p.settings.hints ? 'checked' : ''}> 开始练习时显示双手指法提示</label><p class="small-note">先跟着亮起的小肉垫练。打得准了，${M()} 会慢慢收起提示。</p><label class="setting-toggle"><input id="confident" type="checkbox" ${p.settings.confident ? 'checked' : ''}> 我已经会用键盘打字，英语和中文课不用等键位课</label><label class="setting-toggle"><input id="sfx" type="checkbox" ${p.settings.sfx !== false ? 'checked' : ''}> 按键音效（按对、按错、完成时的小声音）</label>${button(modal.type === 'onboard' ? '进入我的球场 →' : '保存设置', 'welcome')}`;
   if (modal.type === 'article-picker') {
     const l = LESSONS.find(x => x.id === modal.id),
       u = courseUnit(l),
@@ -820,14 +821,14 @@ function overlays() {
   }
   if (modal.type === 'voice') {
     const voices = voice.list('en-US');
-    content = `<div class="eyebrow">A GENTLE LITTLE VOICE</div><h2>轻轻读给你听。</h2><p>慢一点，柔和一点。听听 ${M()} 为你读一小句。</p><label class="voice-label" for="voice-select">英语朗读声音</label><select id="voice-select"><option value="heart" ${!p.settings.voice || p.settings.voice === 'heart' ? 'selected' : ''}>Heart · 美式英语</option>${voices.map(v => `<option value="${esc(v.voiceURI)}" ${p.settings.voice === v.voiceURI ? 'selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</select><p class="voice-device-note">英语课程使用 Heart 的声音；中文使用设备上的普通话声音。</p>${button(`♫ 试听 ${M()} 的声音`, 'voice-preview')}<p class="voice-status" data-voice-status role="status"></p><p class="small-note">键位课会轻声提示下一个字母；英语课朗读词语和句子。隐藏指法时，不自动报出字母。</p>${button('准备好了', 'close', '', 'secondary')}`;
+    content = `<div class="eyebrow">A GENTLE LITTLE VOICE</div><h2>轻轻读给你听。</h2><p>慢一点，柔和一点。听听 ${M()} 为你读一小句。</p><label class="voice-label" for="voice-select">英语朗读声音</label><select id="voice-select"><option value="heart" ${!p.settings.voice || p.settings.voice === 'heart' ? 'selected' : ''}>Heart · 美式英语</option>${voices.map(v => `<option value="${esc(v.voiceURI)}" ${p.settings.voice === v.voiceURI ? 'selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</select><p class="voice-device-note">英语课程使用 Heart 的声音；中文使用设备上的普通话声音。</p>${button(`${ic('speaker', 16)} 试听 ${M()} 的声音`, 'voice-preview')}<p class="voice-status" data-voice-status role="status"></p><p class="small-note">键位课会轻声提示下一个字母；英语课朗读词语和句子。隐藏指法时，不自动报出字母。</p>${button('准备好了', 'close', '', 'secondary')}`;
   }
   if (modal.type === 'gate') {
     const l = LESSONS.find(x => x.id === modal.id),
       need = requiredKeyLesson(l),
       todo = KEY_LESSONS.find(k => !passed(p, k.id)) || need,
       done = KEY_LESSONS.slice(0, need.index + 1).filter(k => passed(p, k.id)).length;
-    content = `<span class="modal-symbol">⌨</span><div class="eyebrow">ONE STEP AT A TIME</div><h2>先认识这些键，会轻松很多。</h2><p>${l.ime || l.id === 'zh-pinyin' ? '用拼音输入中文，要用到全部 26 个字母键。' : `这一关会用到键盘训练前 ${need.index + 1} 课的键${need.id === 'key-capitals' ? '，包括标点和大写字母' : ''}。`}</p><p>你已经完成 ${done} / ${need.index + 1} 课，下一课是「${esc(todo.subtitle)}」。</p><div class="modal-actions">${button('先去练这一课 ↗', 'start', `data-id="${todo.id}"`)}${button('我已经会打字了，直接开始', 'gate-skip', `data-id="${l.id}"`, 'text-button')}</div>`;
+    content = `<span class="modal-symbol">${ic('keyboard', 46)}</span><div class="eyebrow">ONE STEP AT A TIME</div><h2>先认识这些键，会轻松很多。</h2><p>${l.ime || l.id === 'zh-pinyin' ? '用拼音输入中文，要用到全部 26 个字母键。' : `这一关会用到键盘训练前 ${need.index + 1} 课的键${need.id === 'key-capitals' ? '，包括标点和大写字母' : ''}。`}</p><p>你已经完成 ${done} / ${need.index + 1} 课，下一课是「${esc(todo.subtitle)}」。</p><div class="modal-actions">${button('先去练这一课 ↗', 'start', `data-id="${todo.id}"`)}${button('我已经会打字了，直接开始', 'gate-skip', `data-id="${l.id}"`, 'text-button')}</div>`;
   }
   if (modal.type === 'leave')
     content = `<h2>换一节课练？</h2><p>刚才那课还没完成。开始新课会替换未完成的练习。</p>${button('开始这节课', 'confirm-start', `data-id="${modal.id}"`)}${button('接着练刚才的', 'resume', '', 'secondary')}`;
@@ -836,17 +837,17 @@ function overlays() {
   if (modal.type === 'card') {
     const c = CARDS.find(x => x.id === modal.id),
       own = p.cards[c.id];
-    content = `<div class="detail-card tier-${c.tier} ${own ? '' : 'locked-detail'}">${art(c)}<small>No. ${c.number} · ${POOLS[c.tier - 1].subtitle} · ${esc(c.name)}</small><h2>${esc(c.zh)}</h2></div>${own ? `<p class="card-story">${esc(c.story)}</p><p>相遇于 ${new Date(own.date).toLocaleDateString('zh-CN')}</p><div class="modal-actions">${p.settings.companion === c.id ? button('✓ 正在陪你练习', 'companion', `data-id=""`, 'secondary') : button('请它陪我练习', 'companion', `data-id="${c.id}"`)}${button(own.favorite ? '♥ 已加入心选' : '♡ 放进我的心选', 'favorite', `data-id="${c.id}"`, 'secondary')}</div>` : `<p>这位小伙伴藏在「${POOLS[c.tier - 1].subtitle}」中。</p>${button('去解锁这位伙伴', 'nav', 'data-view="packs"')}`}`;
+    content = `<div class="detail-card tier-${c.tier} ${own ? '' : 'locked-detail'}">${art(c)}<small>No. ${c.number} · ${POOLS[c.tier - 1].subtitle} · ${esc(c.name)}</small><h2>${esc(c.zh)}</h2></div>${own ? `<p class="card-story">${esc(c.story)}</p><p>相遇于 ${new Date(own.date).toLocaleDateString('zh-CN')}</p><div class="modal-actions">${p.settings.companion === c.id ? button('✓ 正在陪你练习', 'companion', `data-id=""`, 'secondary') : button('请它陪我练习', 'companion', `data-id="${c.id}"`)}${button(own.favorite ? `${ic('star-on', 16)} 已在首发阵容` : `${ic('star', 16)} 放进首发阵容`, 'favorite', `data-id="${c.id}"`, 'secondary')}</div>` : `<p>这张贴纸藏在「${POOLS[c.tier - 1].subtitle}」中。</p>${button('去拆这一包', 'nav', 'data-view="packs"')}`}`;
   }
   if (modal.type === 'code-copy')
     content = `<div class="eyebrow">PROGRESS CODE</div><h2>你的进度码</h2><p>已经复制好了。把它发给自己（微信、邮件都可以），在另一台电脑的「成长足迹 → 粘贴进度码」里粘贴。</p><textarea id="code-text" class="code-box" readonly rows="5">${esc(modal.code)}</textarea>${button('再复制一次', 'copy-again')}`;
   if (modal.type === 'code-paste')
     content = `<div class="eyebrow">PROGRESS CODE</div><h2>粘贴进度码</h2><p>把另一台电脑上复制的进度码粘贴到这里。</p><textarea id="code-input" class="code-box" rows="5" placeholder="MK1.…"></textarea>${button('读取进度码', 'read-code')}`;
   if (modal.type === 'restore')
-    content = `<h2>带回这份成长记录？</h2><p>这份存档有 ${modal.progress.diamonds} 钻石、${Object.keys(modal.progress.cards).length} 位小伙伴。</p><p>恢复会替换当前进度。当前存档会先自动备份在这台浏览器里。</p>${button('恢复这份存档', 'confirm-import')}${button('保留当前进度', 'close', '', 'secondary')}`;
+    content = `<h2>带回这份成长记录？</h2><p>这份存档有 ${modal.progress.diamonds} 钻石、${Object.keys(modal.progress.cards).length} 张贴纸。</p><p>恢复会替换当前进度。当前存档会先自动备份在这台浏览器里。</p>${button('恢复这份存档', 'confirm-import')}${button('保留当前进度', 'close', '', 'secondary')}`;
   if (modal.type === 'pack') {
     const c = modal.card;
-    content = `<div class="eyebrow">A NEW STICKER IS INSIDE</div><h2>${packStage === 'reveal' ? '你好，新朋友！' : '拆开一包新贴纸。'}</h2><div class="opening-stage ${packStage}"><div class="opening-wrapper"><div class="foil-pack tier-${c.tier}"><div class="tear-strip"></div><small>${T().packBrand}</small><span class="pack-symbol">${packIconSvg(c.tier)}</span><b>${POOLS[c.tier - 1].title}</b><span class="pack-caption">${T().packCaption}</span></div></div><div class="revealed-card tier-${c.tier}">${art(c)}<small>新朋友 · No. ${c.number}</small><h3>${esc(c.zh)}</h3><p class="card-story">${esc(c.story)}</p></div></div>${packStage === 'reveal' ? `<p>已经放进收藏册了。打开卡片，可以请它陪你练习。</p><div class="modal-actions">${button(s && !s.finished ? '继续刚才的练习 →' : '继续练习 →', 'continue')}${button('看看我的收藏 ↗', 'nav', 'data-view="collection"', 'secondary')}</div>` : button('跳过动画', 'skip-pack', '', 'text-button')}`;
+    content = `<div class="eyebrow">A NEW STICKER IS INSIDE</div><h2>${packStage === 'reveal' ? '新贴纸到手！' : '拆开一包新贴纸。'}</h2><div class="opening-stage ${packStage}"><div class="opening-wrapper"><div class="foil-pack tier-${c.tier}"><div class="tear-strip"></div><small>${T().packBrand}</small><span class="pack-symbol">${packIconSvg(c.tier)}</span><b>${POOLS[c.tier - 1].title}</b><span class="pack-caption">${T().packCaption}</span></div></div><div class="revealed-card tier-${c.tier}">${art(c)}<small>新贴纸 · No. ${c.number}</small><h3>${esc(c.zh)}</h3><p class="card-story">${esc(c.story)}</p></div></div>${packStage === 'reveal' ? `<p>已经放进收藏了。打开贴纸，可以让它陪你练习。</p><div class="modal-actions">${button(s && !s.finished ? '继续刚才的练习 →' : '继续练习 →', 'continue')}${button('看看我的收藏 ↗', 'nav', 'data-view="collection"', 'secondary')}</div>` : button('跳过动画', 'skip-pack', '', 'text-button')}`;
   }
   return `<div class="overlay"><section role="dialog" aria-modal="true" aria-label="${modal.type === 'pack' ? '打开卡包' : M() + ' & Keys'}" class="modal ${modal.type === 'pack' ? 'pack-modal' : ''}">${(modal.type !== 'pack' || packStage === 'reveal') && modal.type !== 'onboard' ? '<button class="modal-close" data-action="close" aria-label="关闭">×</button>' : ''}${content}</section></div>`;
 }
