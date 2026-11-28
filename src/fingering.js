@@ -53,16 +53,16 @@ export function keyInfo(target = '') {
 // One colour per finger pair. The same colour marks the finger, its keys and the lit key,
 // so children can match "this finger" to "that key" at a glance.
 export const fingerColors = [
-  '#a77bd6',
-  '#5b93dd',
-  '#3fa77a',
-  '#ec8a3c',
-  '#ec8a3c',
-  '#3fa77a',
-  '#5b93dd',
-  '#a77bd6',
-  '#e5739f',
-  '#e5739f',
+  '#7d4fd1',
+  '#2e86de',
+  '#2fa36b',
+  '#f08a24',
+  '#f08a24',
+  '#2fa36b',
+  '#2e86de',
+  '#7d4fd1',
+  '#e5484d',
+  '#e5484d',
 ];
 export const fingerForKey = key => (key === ' ' ? 8 : groups.findIndex(g => g.includes(key)));
 

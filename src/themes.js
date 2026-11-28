@@ -13,6 +13,8 @@ export const THEME = {
   packCaption: 'NEW TEAMMATE',
   finishes: ['球场贴纸', '闪亮贴纸', '金边贴纸'],
   rarities: ['普通', '闪亮', '金边'],
+  // Card series painted as a 3 × 4 atlas (twelve square cells, row by row).
+  atlases: { 1: './public/art/hoops.webp', 2: './public/art/goal.webp', 3: './public/art/pups.webp' },
   pools: POOLS,
   cards: CARDS,
 };
