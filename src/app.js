@@ -704,7 +704,7 @@ function resultPage() {
     '',
     retry || !nextButton ? 'primary' : 'secondary',
   );
-  return `<section class="result-page"><div class="result-paw">${ic('trophy', 60)}</div><span class="eyebrow">练习完成</span><h1>${retry ? '再练一次，会更稳。' : '这一次，又向前了一点。'}</h1><p>${esc(l.title)} · ${esc(l.subtitle)}</p><div class="result-numbers"><div><b>${result.accuracy}%</b><span>准确率</span></div><div><b>${result.cpm}</b><span>${unit} / 分钟</span></div><div><b>${result.seconds}s</b><span>练习时长 · ${result.correct} ${l.ime ? '个字与标点' : '个正确字符'}</span></div><div><b>+${result.reward}</b><span>获得钻石</span></div></div>${compare ? `<p class="result-compare">${compare} ↗</p>` : ''}<div class="result-message">${message}${independent !== null ? ` <span class="result-independent">独立按键 ${independent}%</span>` : ''}</div>${weak.length ? `<div class="weak-keys"><span>这次容易按错</span>${weak.map(([k, n]) => `<kbd>${esc(keyName(k))}</kbd><small>×${n}</small>`).join('')}<span class="muted">${l.kind === 'keys' ? '下一组练习会多安排这些键' : '下次留意这些地方'}</span></div>` : ''}${result.breakdown.length ? `<div class="reward-breakdown">${result.breakdown.map(([name, n]) => `<span>${name} <b>+${n} ${ic('gem', 13)}</b></span>`).join('')}</div>` : '<p class="muted">今天这课的奖励已经领取，复习的进步同样值得收藏。</p>'}${!result.saved ? `<div class="save-warning">成绩还没有保存成功。${button('再试一次', 'retry-save', '', 'secondary')}</div>` : ''}${result.quiz ? `<section class="quiz"><span class="eyebrow">ONE LITTLE THOUGHT</span><h3>${esc(result.quiz.question)}</h3><div>${result.quiz.options.map((o, i) => `<button data-action="quiz" data-index="${i}" ${result.quizDone ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div><p id="quiz-feedback" role="status">${result.quizDone ? '你找到了文章里的线索。' : ''}</p></section>` : ''}<div class="result-actions">${retry ? again + nextButton : nextButton + again}</div><div class="result-links">${result.progress.diamonds >= POOLS[0].cost ? button(`拆卡包 · ${ic('gem', 14)} ${result.progress.diamonds}`, 'nav', 'data-view="packs"', 'text-button') : ''}${button('回到我的球场', 'nav', 'data-view="home"', 'text-button')}</div></section>`;
+  return `<section class="result-page"><div class="result-paw">${ic('trophy', 60)}</div><span class="eyebrow">练习完成</span><h1>${retry ? '再练一次，会更稳。' : '这一次，又向前了一点。'}</h1><p>${esc(lessonLabel(l))}</p><div class="result-numbers"><div><b>${result.accuracy}%</b><span>准确率</span></div><div><b>${result.cpm}</b><span>${unit} / 分钟</span></div><div><b>${result.seconds}s</b><span>练习时长 · ${result.correct} ${l.ime ? '个字与标点' : '个正确字符'}</span></div><div><b>+${result.reward}</b><span>获得钻石</span></div></div>${compare ? `<p class="result-compare">${compare} ↗</p>` : ''}<div class="result-message">${message}${independent !== null ? ` <span class="result-independent">独立按键 ${independent}%</span>` : ''}</div>${weak.length ? `<div class="weak-keys"><span>这次容易按错</span>${weak.map(([k, n]) => `<kbd>${esc(keyName(k))}</kbd><small>×${n}</small>`).join('')}<span class="muted">${l.kind === 'keys' ? '下一组练习会多安排这些键' : '下次留意这些地方'}</span></div>` : ''}${result.breakdown.length ? `<div class="reward-breakdown">${result.breakdown.map(([name, n]) => `<span>${name} <b>+${n} ${ic('gem', 13)}</b></span>`).join('')}</div>` : '<p class="muted">今天这课的奖励已经领取，复习的进步同样值得收藏。</p>'}${!result.saved ? `<div class="save-warning">成绩还没有保存成功。${button('再试一次', 'retry-save', '', 'secondary')}</div>` : ''}${result.quiz ? `<section class="quiz"><span class="eyebrow">ONE LITTLE THOUGHT</span><h3>${esc(result.quiz.question)}</h3><div>${result.quiz.options.map((o, i) => `<button data-action="quiz" data-index="${i}" ${result.quizDone ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div><p id="quiz-feedback" role="status">${result.quizDone ? '你找到了文章里的线索。' : ''}</p></section>` : ''}<div class="result-actions">${retry ? again + nextButton : nextButton + again}</div><div class="result-links">${result.progress.diamonds >= POOLS[0].cost ? button(`拆卡包 · ${ic('gem', 14)} ${result.progress.diamonds}`, 'nav', 'data-view="packs"', 'text-button') : ''}${button('回到我的球场', 'nav', 'data-view="home"', 'text-button')}</div></section>`;
 }
 function packsPage() {
   return (
@@ -742,6 +742,11 @@ function collectionPage() {
         '',
       )}</div>${list.length ? '' : `<div class="empty-state">${ic('star', 40)}<h3>把最喜欢的贴纸放进首发阵容。</h3><p>打开已经拆到的贴纸，点星星就能加入。</p></div>`}`
   );
+}
+// Past records only stored the English lesson title; show the Chinese label when the lesson still exists.
+function recordLabel(r) {
+  const l = LESSONS.find(x => x.id === r.lessonId);
+  return l ? lessonLabel(l) + (r.storyTitle ? ` · ${r.storyTitle}` : '') : r.title;
 }
 function journeyPage() {
   const records = p.records,
@@ -786,7 +791,7 @@ function journeyPage() {
       .slice(0, 20)
       .map(
         r =>
-          `<tr><td>${esc(r.title)}<small>${new Date(r.date).toLocaleDateString()}</small></td><td>${r.accuracy}%</td><td>${r.cpm} ${r.ime ? '字/标点' : '字符'}</td><td>${r.hints ? '有提示' : '独立练习'}</td><td>+${r.reward}</td></tr>`,
+          `<tr><td>${esc(recordLabel(r))}<small>${new Date(r.date).toLocaleDateString()}</small></td><td>${r.accuracy}%</td><td>${r.cpm} ${r.ime ? '字/标点' : '字符'}</td><td>${r.hints ? '有提示' : '独立练习'}</td><td>+${r.reward}</td></tr>`,
       )
       .join(
         '',

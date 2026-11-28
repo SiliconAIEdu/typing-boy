@@ -956,3 +956,67 @@ button.avatar {
   background-size: 300% 400%;
   background-repeat: no-repeat;
 }
+
+/* Pack rules: the base theme has borderless columns; as sticker boxes they need inner padding. */
+.theme-max .pack-rules {
+  border-top: 0;
+  padding: 8px 0 0;
+  gap: 22px;
+}
+.theme-max .pack-rules > div {
+  padding: 18px 20px 20px;
+}
+.theme-max .pack-rules > div > span {
+  display: inline-block;
+  padding: 1px 10px;
+  border: 2px solid var(--k);
+  border-radius: 8px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 14px;
+}
+.theme-max .pack-rules h3 {
+  font-size: 18px;
+  margin: 12px 0 8px;
+}
+.theme-max .pack-rules p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 960px) {
+  .theme-max .pack-rules {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Parent report: stat boxes keep their number on one line and wrap as a group on narrow windows. */
+.theme-max .parent-report .journey-summary {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+.theme-max .parent-report .journey-summary b {
+  font-size: 28px;
+  white-space: nowrap;
+}
+.theme-max .week-chart {
+  min-height: 110px;
+}
+.theme-max .journey-summary > div {
+  padding: 16px 18px;
+}
+.theme-max .result-message {
+  color: var(--ink);
+  font-weight: 700;
+}
+/* The keyboard lessons' English nicknames come from the sister game; the Chinese name is enough here. */
+.theme-max .lesson-card:not(.course-card) h4 {
+  display: none;
+}
+.theme-max .article-options h3 {
+  font-family: var(--num), var(--font);
+  font-weight: 800;
+}
+.theme-max .article-options span {
+  color: var(--blue);
+  font-weight: 700;
+}
