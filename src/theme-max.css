@@ -1,0 +1,859 @@
+/* Max theme: comic stickers. Cream paper, thick ink outlines, hard offset shadows, flat colour.
+   Everything is scoped to body.theme-max so the Luna theme is untouched. */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=ZCOOL+KuaiLe&display=swap');
+
+.theme-max {
+  --k: #1b1b1f;
+  --blue: #2457e6;
+  --yellow: #ffd23f;
+  --red: #ff5a4f;
+  --bg: #fff5dc;
+  --paper: #ffffff;
+  --ink: #1b1b1f;
+  --muted: #4d4a44;
+  --line: #1b1b1f;
+  --pink: #2457e6;
+  --pink-dark: #1b3fae;
+  --rose: #ffe2c7;
+  --lilac: #d8e8ff;
+  --sage: #d6f3dd;
+  --display: 'ZCOOL KuaiLe', 'Baloo 2', 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --num: 'Baloo 2', 'DM Sans', sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(#f0dfb4 1.6px, transparent 1.6px);
+  background-size: 18px 18px;
+  color: var(--ink);
+}
+.theme-max p,
+.theme-max small,
+.theme-max .muted {
+  color: var(--muted);
+}
+.theme-max h1,
+.theme-max h2,
+.theme-max h3,
+.theme-max .brand > span {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.theme-max .eyebrow,
+.theme-max .nav-caption,
+.theme-max .sidebar-bottom,
+.theme-max .brand small {
+  font-family: var(--num);
+  font-weight: 800;
+  color: var(--muted);
+}
+.theme-max button:focus-visible,
+.theme-max a:focus-visible,
+.theme-max input:focus-visible {
+  outline-color: var(--blue);
+}
+
+/* ---- Sticker surfaces: one recipe for every card-like box ---- */
+.theme-max .hero,
+.theme-max .home-summary,
+.theme-max .entry-card,
+.theme-max .next-step,
+.theme-max .lesson-card,
+.theme-max .practice-card,
+.theme-max .pool-card,
+.theme-max .collectible,
+.theme-max .modal,
+.theme-max .chart-panel,
+.theme-max .result-numbers,
+.theme-max .journey-summary > div,
+.theme-max .backup-panel,
+.theme-max .quiz,
+.theme-max .notice,
+.theme-max .pinyin-entry,
+.theme-max .learning-path button,
+.theme-max .article-options button,
+.theme-max .pack-rules > div,
+.theme-max .history table,
+.theme-max .wallet,
+.theme-max .detail-card,
+.theme-max .revealed-card,
+.theme-max .empty-state {
+  border: 3px solid var(--k);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--k);
+  background-image: none;
+  animation: none;
+}
+.theme-max .lesson-card,
+.theme-max .practice-card,
+.theme-max .home-summary,
+.theme-max .next-step,
+.theme-max .chart-panel,
+.theme-max .result-numbers,
+.theme-max .journey-summary > div,
+.theme-max .modal,
+.theme-max .collectible,
+.theme-max .detail-card,
+.theme-max .revealed-card,
+.theme-max .pack-rules > div,
+.theme-max .learning-path button,
+.theme-max .article-options button {
+  background-color: #ffffff;
+}
+.theme-max .lesson-card:hover,
+.theme-max .entry-card:hover,
+.theme-max .collectible:hover,
+.theme-max .article-options button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--k);
+  border-color: var(--k);
+  background-color: #fffbe9;
+  animation: none;
+}
+.theme-max .notice,
+.theme-max .pinyin-entry {
+  background-color: #bfe3ff;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--k);
+}
+.theme-max .backup-panel,
+.theme-max .quiz {
+  background-color: var(--yellow);
+}
+.theme-max .backup-panel p,
+.theme-max .quiz p {
+  color: #3a2c00;
+}
+
+/* ---- Buttons ---- */
+.theme-max .primary,
+.theme-max .secondary {
+  border: 3px solid var(--k);
+  border-radius: 14px;
+  font-weight: 900;
+  box-shadow: 4px 4px 0 var(--k);
+}
+.theme-max .primary {
+  background: var(--blue);
+  color: #ffffff;
+}
+.theme-max .primary:hover:not(:disabled) {
+  background: #1b47c4;
+  box-shadow: 6px 6px 0 var(--k);
+  transform: translate(-2px, -2px);
+}
+.theme-max .secondary {
+  background: #ffffff;
+  color: var(--ink);
+}
+.theme-max .secondary:hover:not(:disabled),
+.theme-max .secondary.selected {
+  background: var(--yellow);
+}
+.theme-max button:not(:disabled):active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--k);
+}
+.theme-max .text-button {
+  color: var(--blue);
+  font-weight: 700;
+  box-shadow: none;
+}
+.theme-max .text-button:active {
+  box-shadow: none;
+}
+
+/* ---- Shell ---- */
+.theme-max .sidebar {
+  background: #ffffff;
+  border-right: 3px solid var(--k);
+}
+.theme-max .brand img {
+  display: none;
+}
+.theme-max .brand > span {
+  font-family: var(--num);
+  font-weight: 800;
+  font-size: 26px;
+}
+.theme-max .brand i {
+  font-family: inherit;
+  color: var(--red);
+}
+.theme-max .nav-item {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: none;
+}
+.theme-max .nav-item small {
+  color: var(--muted);
+  font-family: var(--num);
+}
+.theme-max .nav-item:hover {
+  background: #fff1b8;
+}
+.theme-max .nav-item.active {
+  background: var(--yellow);
+  border-color: var(--k);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--k);
+  transform: rotate(-1.5deg);
+}
+.theme-max .nav-item.active small {
+  color: #3a2c00;
+}
+.theme-max .sidebar-note > span {
+  color: var(--red);
+}
+.theme-max .topbar,
+.theme-max .main > footer {
+  border-color: var(--k);
+  border-width: 3px;
+  background: #ffffff;
+}
+.theme-max .diamond-pill,
+.theme-max .avatar,
+.theme-max .date-chip {
+  background: #bfe3ff;
+  border: 2px solid var(--k);
+  color: var(--ink);
+  font-family: var(--num);
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--k);
+}
+.theme-max .diamond-pill > span {
+  color: var(--ink);
+}
+.theme-max .avatar {
+  background: var(--yellow);
+  cursor: pointer;
+  padding: 0;
+}
+.theme-max .date-chip {
+  background: #ffffff;
+  font-family: var(--font);
+}
+.theme-max .sound-button {
+  color: var(--ink);
+  box-shadow: none;
+}
+.theme-max .breadcrumb > span {
+  color: var(--muted);
+}
+
+/* ---- Home ---- */
+.theme-max .hero {
+  background-color: var(--yellow);
+  background-image: radial-gradient(#f5b800 2.4px, transparent 2.4px);
+  background-size: 16px 16px;
+  box-shadow: 8px 8px 0 var(--k);
+  border-radius: 22px;
+}
+.theme-max .hero::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 36%;
+  background: var(--blue);
+  border-left: 3px solid var(--k);
+  clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+  z-index: 0;
+}
+.theme-max .hero-copy {
+  position: relative;
+  z-index: 1;
+}
+.theme-max .hero h2 {
+  font-size: clamp(40px, 5vw, 62px);
+  line-height: 1.12;
+}
+.theme-max .hero h2 span {
+  color: var(--red);
+}
+.theme-max .hero-copy > p {
+  color: #3a2c00;
+  font-weight: 700;
+}
+.theme-max .soft-tag {
+  display: inline-block;
+  padding: 3px 12px;
+  background: #ffffff;
+  border: 2px solid var(--k);
+  border-radius: 10px;
+  color: var(--ink);
+  font-family: var(--num);
+  font-weight: 800;
+  letter-spacing: 1px;
+  transform: rotate(-2deg);
+}
+.theme-max .hero-note {
+  color: #3a2c00;
+  font-weight: 700;
+}
+.theme-max .hero-cat.pup-figure {
+  z-index: 1;
+  filter: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.theme-max .pup-figure svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.theme-max .hero-cat.pup-figure svg {
+  width: 78%;
+  height: auto;
+  margin-bottom: 6%;
+}
+.theme-max .hero-label {
+  z-index: 2;
+  background: #ffffff;
+  border: 3px solid var(--k);
+  border-radius: 14px;
+  color: var(--ink);
+  font-weight: 900;
+  backdrop-filter: none;
+  transform: rotate(3deg);
+}
+.theme-max .hero-label span {
+  color: var(--red);
+}
+.theme-max .home-summary > div {
+  border-color: var(--k);
+}
+.theme-max .home-summary strong,
+.theme-max .result-numbers b,
+.theme-max .journey-summary b,
+.theme-max .wallet b,
+.theme-max .collection-count,
+.theme-max .session-metrics strong,
+.theme-max .pool-price b {
+  font-family: var(--num);
+  font-weight: 800;
+  color: var(--ink);
+}
+.theme-max .summary-icon {
+  border: 2px solid var(--k);
+  color: var(--ink);
+}
+.theme-max .dots i {
+  border: 2px solid var(--k);
+  background: #ffffff;
+}
+.theme-max .dots i.filled {
+  background: var(--red);
+}
+.theme-max .entry-card.rose {
+  background-color: #ffc8a2;
+}
+.theme-max .entry-card.lilac {
+  background-color: #c5dcff;
+}
+.theme-max .entry-card.sage {
+  background-color: #bfe8c9;
+}
+.theme-max .entry-card.cream {
+  background-color: #ffe98a;
+}
+.theme-max .entry-card p,
+.theme-max .entry-number,
+.theme-max .entry-bottom {
+  color: #2f2c28;
+}
+.theme-max .entry-bottom {
+  border-color: var(--k);
+  font-family: var(--num);
+  font-weight: 800;
+}
+.theme-max .key-illustration kbd,
+.theme-max .mini-pack {
+  border: 3px solid var(--k);
+  box-shadow: 3px 3px 0 var(--k);
+  background: #ffffff;
+  color: var(--ink);
+}
+.theme-max .book-illustration,
+.theme-max .zh-illustration,
+.theme-max .key-illustration > span,
+.theme-max .tiny-spark,
+.theme-max .result-paw,
+.theme-max .modal-symbol {
+  color: var(--ink);
+}
+.theme-max .next-step small {
+  color: var(--blue);
+  font-weight: 900;
+}
+
+/* ---- Lessons ---- */
+.theme-max .lesson-meta {
+  color: var(--muted);
+  font-family: var(--num);
+  font-weight: 800;
+}
+.theme-max .status {
+  background: #ffffff;
+  border: 2px solid var(--k);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 700;
+}
+.theme-max .status.stable {
+  background: #56c271;
+  color: var(--ink);
+}
+.theme-max .lesson-card h4 {
+  color: var(--blue);
+  font-family: var(--num);
+  font-weight: 800;
+}
+.theme-max .lesson-tail {
+  border-color: var(--k);
+  color: var(--ink);
+  font-weight: 700;
+}
+.theme-max .chapter-no {
+  color: var(--red);
+  font-family: var(--num);
+}
+.theme-max .learning-path button.active {
+  background-color: var(--yellow);
+}
+.theme-max .path-number {
+  color: var(--blue);
+  font-family: var(--num);
+  font-weight: 800;
+}
+.theme-max .course-overview span {
+  background: #ffffff;
+  border: 2px solid var(--k);
+  color: var(--ink);
+}
+.theme-max .course-preview,
+.theme-max .course-amount {
+  color: var(--muted);
+}
+.theme-max .mode-tabs {
+  border-color: var(--k);
+}
+.theme-max .mode-tabs button {
+  color: var(--muted);
+  font-weight: 700;
+  box-shadow: none;
+}
+.theme-max .mode-tabs button.active {
+  color: var(--ink);
+  border-color: var(--red);
+}
+
+/* ---- Practice ---- */
+.theme-max .session-metrics,
+.theme-max .practice-meta,
+.theme-max .keyboard-toolbar {
+  color: var(--muted);
+}
+.theme-max .progress-track {
+  background: #ffffff;
+  border: 2px solid var(--k);
+  height: 8px;
+  border-radius: 6px;
+}
+.theme-max .progress-track i {
+  background: var(--blue);
+}
+.theme-max .target-text {
+  font-family: var(--num), ui-monospace, monospace;
+  color: #77726a;
+}
+.theme-max .target-text .typed {
+  color: #1f8a55;
+}
+.theme-max .target-text .current {
+  background: #d9c2ff;
+  color: var(--ink);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 3px var(--k),
+    4px 4px 0 3px var(--k);
+}
+.theme-max .instruction {
+  color: var(--ink);
+  font-weight: 700;
+}
+.theme-max .instruction.error {
+  color: #b42318;
+}
+.theme-max.is-practising .key {
+  background: #ffffff;
+  border: 2px solid var(--k);
+  border-bottom: 4px solid color-mix(in srgb, var(--zone, #1b1b1f) 80%, #000);
+  color: var(--ink);
+  font-family: var(--num);
+  font-weight: 800;
+  box-shadow: none;
+}
+.theme-max.is-practising .key.control,
+.theme-max.is-practising .key.space {
+  background: #f3ecd9;
+}
+.theme-max.is-practising .key.lit {
+  background: color-mix(in srgb, var(--zone, #b98cf5) 55%, #fff);
+  border-color: var(--k);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--k);
+  transform: translate(-2px, -3px);
+}
+.theme-max .keyboard-and-hands,
+.theme-max .compact-tip {
+  border-color: var(--k);
+}
+.theme-max .fur {
+  fill: #ffffff;
+}
+.theme-max .fur-line {
+  fill: var(--k);
+  stroke: var(--k);
+  stroke-width: 9;
+}
+.theme-max .paw-pad,
+.theme-max .bean {
+  fill: #ffb3c1;
+}
+.theme-max .bean {
+  stroke: var(--k);
+  stroke-width: 2.5;
+}
+.theme-max .finger-letter,
+.theme-max .hand-name {
+  fill: var(--ink);
+}
+.theme-max .finger.active .bean {
+  fill: var(--finger);
+  filter: none;
+  stroke-width: 3.5;
+}
+.theme-max .finger.active .finger-letter {
+  fill: var(--ink);
+}
+.theme-max .hand-coach-label {
+  color: var(--muted);
+  font-family: var(--num);
+  font-weight: 800;
+}
+.theme-max .hand-coach strong {
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+}
+.theme-max .hand-coach > span:not(.hand-coach-label) {
+  color: var(--muted);
+}
+.theme-max .typing-input {
+  border: 3px solid var(--k);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--k);
+}
+.theme-max .companion-figure {
+  width: 44px;
+  height: 46px;
+  flex: none;
+}
+.theme-max .companion-art .card-art {
+  border: 2px solid var(--k);
+  box-shadow: none;
+}
+.theme-max .combo-metric.hot strong {
+  color: var(--red);
+}
+.theme-max .weak-keys kbd {
+  border: 2px solid var(--k);
+  border-bottom-width: 4px;
+  color: var(--ink);
+  font-family: var(--num);
+}
+.theme-max .result-independent {
+  background: #d9c2ff;
+  border: 2px solid var(--k);
+  color: var(--ink);
+}
+.theme-max .result-compare {
+  color: #1f6f45;
+  font-weight: 700;
+}
+.theme-max .reward-breakdown b {
+  color: var(--blue);
+}
+.theme-max .result-numbers > div + div {
+  border-color: var(--k);
+}
+
+/* ---- Packs and cards ---- */
+.theme-max .card-art.max-art {
+  background: none;
+  border: 2px solid var(--k);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.theme-max .card-art.max-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.theme-max .pool-card.hoops {
+  background-color: #ffe2c7;
+}
+.theme-max .pool-card.goal {
+  background-color: #d6f3dd;
+}
+.theme-max .pool-card.pups {
+  background-color: #d8e8ff;
+}
+.theme-max .foil-pack,
+.theme-max .foil-pack.tier-2,
+.theme-max .foil-pack.tier-3 {
+  border: 3px solid var(--k);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--k);
+  background: #ff8a3d;
+  color: var(--ink);
+  animation: none;
+  transform: rotate(-4deg);
+}
+.theme-max .foil-pack.tier-2 {
+  background: #56c271;
+}
+.theme-max .foil-pack.tier-3 {
+  background: #6aa8ff;
+}
+.theme-max .foil-pack::before,
+.theme-max .foil-pack::after {
+  display: none;
+}
+.theme-max .foil-pack > small,
+.theme-max .pack-caption {
+  color: var(--ink);
+  font-family: var(--num);
+  font-weight: 800;
+}
+.theme-max .foil-pack > b {
+  color: var(--ink);
+  font-family: var(--num);
+  font-weight: 800;
+  font-size: 22px;
+}
+.theme-max .pack-symbol {
+  display: block;
+  width: 46%;
+  line-height: 0;
+}
+.theme-max .pack-symbol svg {
+  width: 100%;
+  height: auto;
+}
+.theme-max .pack-seal,
+.theme-max .tear-strip {
+  background: var(--k);
+  opacity: 0.18;
+}
+.theme-max .pool-top,
+.theme-max .pool-price,
+.theme-max .pool-price small {
+  color: var(--ink);
+  font-family: var(--num), var(--font);
+  font-weight: 800;
+}
+.theme-max .pack-rules > div > span {
+  color: var(--red);
+  font-family: var(--num);
+  font-weight: 800;
+}
+.theme-max .collectible.tier-1.owned,
+.theme-max .collectible.tier-2.owned,
+.theme-max .collectible.tier-3.owned,
+.theme-max .detail-card,
+.theme-max .revealed-card {
+  background: #ffffff;
+  border: 3px solid var(--k);
+}
+.theme-max .collectible.tier-2.owned,
+.theme-max .detail-card.tier-2,
+.theme-max .revealed-card.tier-2 {
+  box-shadow: 6px 6px 0 #1f8a55;
+}
+.theme-max .collectible.tier-3.owned,
+.theme-max .detail-card.tier-3,
+.theme-max .revealed-card.tier-3 {
+  box-shadow: 6px 6px 0 #e0a800;
+  background: #fffbe0;
+}
+.theme-max .collectible.owned:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+.theme-max .collectible.owned:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+.theme-max .collectible.unowned {
+  box-shadow: 4px 4px 0 #9b958a;
+  border-color: #9b958a;
+}
+.theme-max .card-label small,
+.theme-max .revealed-card small,
+.theme-max .detail-card > small {
+  color: var(--muted);
+  font-family: var(--num), var(--font);
+  font-weight: 800;
+}
+.theme-max .card-lock {
+  background: #ffffff;
+  border: 2px solid var(--k);
+  color: var(--ink);
+}
+.theme-max .card-story {
+  color: var(--ink);
+}
+.theme-max .wallet {
+  background: #bfe3ff;
+}
+.theme-max .wallet > span,
+.theme-max .wallet small {
+  color: var(--ink);
+}
+.theme-max .collection-count small {
+  color: var(--muted);
+}
+
+/* ---- Dialogs, charts, misc ---- */
+.theme-max .overlay {
+  background: rgba(27, 27, 31, 0.45);
+  backdrop-filter: none;
+}
+.theme-max .modal {
+  box-shadow: 10px 10px 0 var(--k);
+}
+.theme-max .modal-close {
+  color: var(--ink);
+}
+.theme-max .welcome-path {
+  background: #fff1b8;
+  border: 2px solid var(--k);
+  color: var(--ink);
+}
+.theme-max .welcome-path b {
+  color: var(--red);
+}
+.theme-max .setting-toggle {
+  color: var(--ink);
+}
+.theme-max .setting-toggle input {
+  accent-color: var(--blue);
+}
+.theme-max .bar-column i {
+  background: var(--blue);
+  border: 2px solid var(--k);
+  border-bottom: 0;
+}
+.theme-max .bar-column small,
+.theme-max .bar-column span {
+  color: var(--ink);
+  font-family: var(--num);
+  font-weight: 800;
+}
+.theme-max .history th {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.theme-max .history td,
+.theme-max .history th {
+  border-color: var(--k);
+}
+.theme-max #toast {
+  background: var(--k);
+  color: #ffffff;
+  border: 3px solid var(--k);
+  box-shadow: 4px 4px 0 var(--yellow);
+}
+.theme-max .save-warning {
+  background: #ffd9d6;
+  border: 2px solid var(--k);
+  color: var(--ink);
+}
+.theme-max .voice-status {
+  color: var(--muted);
+}
+.theme-max select,
+.theme-max .code-box {
+  border: 2px solid var(--k);
+  border-radius: 10px;
+}
+
+/* ---- Companion picker (shown in both themes; styled here for Max, base below) ---- */
+.theme-pick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 18px;
+}
+.theme-pick button {
+  padding: 14px 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.theme-pick button b {
+  font-size: 16px;
+}
+.theme-pick button small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.theme-pick button.active {
+  border-color: var(--pink-dark);
+  background: var(--rose);
+  box-shadow: 0 0 0 2px var(--pink-dark);
+}
+.theme-max .theme-pick button {
+  border: 3px solid var(--k);
+  box-shadow: 4px 4px 0 var(--k);
+}
+.theme-max .theme-pick button.active {
+  background: var(--yellow);
+  box-shadow: 4px 4px 0 var(--k);
+}
+button.avatar {
+  cursor: pointer;
+  padding: 0;
+}
+@media (max-width: 700px) {
+  .theme-max .hero::after {
+    display: none;
+  }
+  .theme-max .hero-cat.pup-figure svg {
+    width: 60%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-max .lesson-card:hover,
+  .theme-max .entry-card:hover,
+  .theme-max .collectible:hover,
+  .theme-max .primary:hover:not(:disabled) {
+    transform: none;
+  }
+}
+.theme-max.is-practising {
+  --practice-hand-height: clamp(150px, 23dvh, 200px);
+}
+.theme-max .hero h2 span {
+  display: none;
+}
+.theme-max .course-overview span {
+  padding: 2px 10px;
+  border-radius: 8px;
+}

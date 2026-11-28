@@ -1,0 +1,5 @@
+src/curriculum-data.js
+src/heart-manifest.js
+src/pinyin-data.js
+src/*.json
+dist/
